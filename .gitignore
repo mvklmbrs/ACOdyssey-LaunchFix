@@ -1,0 +1,44 @@
+# Build outputs & binaries
+build/
+dist/
+*.obj
+*.lib
+*.exp
+*.pdb
+*.idb
+*.ilk
+*.res
+*.tlog
+*.lastbuildstate
+*.exe
+*.dll
+*.zip
+SHA256SUMS.txt
+
+# Local diagnostic traces & logs (multi-GB .etl files + personal system dumps)
+runs/
+*.etl
+*.etl.ngenpdb/
+*.wprp
+*.log
+diff*.md
+
+# Local user INI overrides (keep ACO_LaunchFix.ini.example tracked)
+ACO_LaunchFix.ini
+
+# Visual Studio / IDE / Python
+.vs/
+*.user
+*.suo
+*.sln.docstates
+.vscode/
+.idea/
+__pycache__/
+*.pyc
+
+# OS / temporary junk
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.tmp
+*.bak

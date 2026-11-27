@@ -1,0 +1,45 @@
+; ACO-LaunchFix — Optional configuration file
+;
+; You do NOT need this file for normal use! Everything works out of the box
+; with zero disk logging and zero runtime overhead during gameplay.
+;
+; To customize settings, rename this file to:
+;     ACO_LaunchFix.ini
+; and place it next to wtsapi32.dll (in the same folder as ACOdyssey.exe).
+
+[LaunchFix]
+
+; Write diagnostic log (ACO_LaunchFix.log) to the game folder.
+; 0 = Disabled (default — no files written to disk)
+; 1 = Enabled (basic startup & stage transition log)
+Log=0
+
+; Detailed 1-second telemetry log (CPU cores, Disk Read MB/s, RAM, Page Faults)
+; for troubleshooting or tuning triggers. Setting VerboseLog=1 automatically enables Log=1.
+VerboseLog=0
+
+; Which CPU cores to restore once the game finishes Denuvo startup checks:
+; auto = Restore the original game / Windows shim mask (P-cores only on hybrid Intel CPUs — recommended for best 1% low FPS)
+; all  = Restore all logical CPUs (P-cores + E-cores)
+RestoreMask=auto
+
+; Stage 2: Seconds to keep threads on E-cores after the splash screen closes
+; and the main window appears (covers the post-splash black screen Denuvo check).
+; Default: 8
+PostSplashDelaySec=8
+
+; Stage 3: Stay on E-cores in the Main Menu through the first save-load black screen
+; (~2s instead of ~20s), then restore P-cores the instant 3D world streaming starts.
+; 1 = Enabled (default)
+; 0 = Disabled (restore P-cores immediately in the Main Menu after PostSplashDelaySec)
+WaitForWorldLoad=1
+
+; Stage 3 campfire streaming detection thresholds (advanced — defaults work on NVMe, SATA SSD & HDD):
+; WorldReadTriggerMBs: Disk read burst threshold in MB/s (default: 120)
+; WorldPrivDeltaMB:    Private memory commit jump threshold in MB (default: 350)
+WorldReadTriggerMBs=120
+WorldPrivDeltaMB=350
+
+; Hard safety timeout (seconds) to restore P-cores if the splash window never closes.
+; Default: 150
+SafetyTimeoutSec=150

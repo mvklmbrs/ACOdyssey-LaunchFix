@@ -1,0 +1,66 @@
+name: Build ACO-LaunchFix
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build wtsapi32.dll
+        shell: cmd
+        run: build_fix.bat
+
+      - name: Build aco-diag.exe
+        shell: cmd
+        run: build.bat
+
+      - name: Package release archive & SHA-256
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist/pkg | Out-Null
+          Copy-Item build/wtsapi32.dll dist/pkg/
+          Copy-Item ACO_LaunchFix.ini.example dist/pkg/
+          Copy-Item LICENSE dist/pkg/
+          Copy-Item README.md dist/pkg/
+          Copy-Item README_RU.md dist/pkg/
+
+          $tag = if ($env:GITHUB_REF_TYPE -eq "tag") { $env:GITHUB_REF_NAME } else { "dev" }
+          $zipPath = "dist/ACO-LaunchFix-$tag-win64.zip"
+          Compress-Archive -Path dist/pkg/* -DestinationPath $zipPath -Force
+
+          $dllHash = (Get-FileHash build/wtsapi32.dll -Algorithm SHA256).Hash
+          $zipHash = (Get-FileHash $zipPath -Algorithm SHA256).Hash
+          @(
+            "$dllHash  wtsapi32.dll"
+            "$zipHash  $(Split-Path $zipPath -Leaf)"
+          ) | Set-Content dist/SHA256SUMS.txt -Encoding ascii
+          Get-Content dist/SHA256SUMS.txt
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ACO-LaunchFix-win64
+          path: |
+            dist/*.zip
+            dist/SHA256SUMS.txt
+            build/aco-diag.exe
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.zip
+            dist/SHA256SUMS.txt
+          generate_release_notes: true
