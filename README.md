@@ -10,6 +10,9 @@ Drop-in `wtsapi32.dll` fix for the **5+ minute launch freeze and black-screen lo
 - **Zero overhead in gameplay & zero disk writes by default** — writes no logs unless enabled in `ACO_LaunchFix.ini`, and its watcher thread exits completely as soon as world loading begins
 - **Universal & self-disabling** — auto-detects CPU topology via Windows API; stays completely passive on AMD CPUs, non-hybrid CPUs, or systems with Hyper-Threading OFF
 
+> [!NOTE]
+> **Note on AI-Assisted Development:** This project was developed with the assistance of AI coding tools under human direction, with hardware ETW/PMC profiling, Windows AppCompat shim analysis, iterative debugging, and full live verification performed on real Intel hybrid CPU hardware (Core i7-12700H, microcode `0x437`) using the included `aco-diag.exe` diagnostic suite and automated smoke tests.
+
 ---
 
 ## Results (Tested on Core i7-12700H, Microcode `0x437`, Windows 11 26H2, HT ON)
